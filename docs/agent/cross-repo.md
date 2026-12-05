@@ -8,18 +8,9 @@ boundaries.
 
 ## The law
 
-1. **Read the target repo's own `CLAUDE.md` BEFORE working in it.** Every
-   repo in the family may carry one (each app under `apps/`, every clone
-   under `modules/`, the framework repos, sibling products). No exceptions —
-   even a one-line edit.
-2. **The more-local rules win.** Workspace `CLAUDE.md` < app `CLAUDE.md` <
-   module `CLAUDE.md`. On conflict, follow the more local file.
-3. **Don't carry assumptions across boundaries.** Ports, commands, service
-   names, env contracts, codegen rules — verify in the target repo. Two
-   repos in the same family can differ on purpose.
-4. **Never edit `modules/*` in place.** They are read-only upstream clones;
-   local edits are wiped by the next `metaphor sync`. Fix upstream → tag →
-   re-pin in `metaphor.yaml` → `metaphor sync --update`.
+The workspace `CLAUDE.md` states it: read the target repo's `CLAUDE.md`
+first, the more local one wins (workspace < app < module), verify ports,
+commands and env contracts in the target repo, never edit `modules/*`.
 
 ## Typical targets
 

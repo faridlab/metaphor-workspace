@@ -163,7 +163,8 @@ pressure, TLS-edge faults.
    shared library, and the nine-experiment catalog; workspaces keep the kit
    after `metaphor init` stamps it, and wire their steady state via the
    `lib/steady-state.sh` hook.
-2. **Skill pack** — a `chaos-engineering` skill in the metaphor-agent pack;
-   `metaphor chaos` CLI once the catalog is stable.
+2. **Skill pack and CLI** (landed) — the `chaos-engineering` skill ships in
+   the metaphor-agent pack, and `metaphor chaos` forwards to
+   `deployment/chaos/run.sh`.
 3. **uat/prod game days** — only after observability and abort-safety are
    proven, with explicit owner approval.
