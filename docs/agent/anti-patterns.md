@@ -1,17 +1,13 @@
 # Anti-patterns — the long list
 
-Each entry states the mistake and its consequence once. The workspace
-`CLAUDE.md` carries only the short MUST/NEVER core.
+Each entry states the mistake and its consequence once. Rules already in the
+workspace `CLAUDE.md` (modules read-only, lock discipline, no copying between
+apps, Caddy `{$VAR}`, env example contract) are not repeated here.
 
 ## Upstream / modules
 
-- **Editing `modules/*` in place** — changes are wiped by the next
-  `metaphor sync`. Fix the upstream repo, tag, re-pin, re-sync.
 - **Running `cargo build` inside `modules/*`** — pollutes the upstream
   working tree. Use `metaphor build` (builds in the right place).
-- **Committing `metaphor.lock` without the matching `metaphor.yaml` change**
-  (or hand-editing the lock) — lock drift. Regenerate via
-  `metaphor sync --update` and commit both together.
 
 ## Codegen safety
 
@@ -19,22 +15,18 @@ Each entry states the mistake and its consequence once. The workspace
   (`src/application/service/`, `src/domain/entity/`, `migrations/`, …)
   without listing it under `user_owned:` in `metaphor.codegen.yaml` — the
   next `metaphor schema generate --force` silently deletes it.
-- **Hand-editing a generator-emitted file outside `// <<< CUSTOM …
-  // END CUSTOM` markers** — edits are clobbered on regen. Wrap them, or
-  list the whole file under `user_owned:`.
+- **Hand-editing a generator-emitted file** — regeneration writes it whole
+  and `metaphor schema doctor` fails on the drift. Put hand code in a
+  `<name>.ext.rs` file beside it (ADR-0031), or list a wholly hand-written
+  file under `user_owned:`.
 - **A hand-maintained migration that still carries the generator header** —
   it gets swept by `--force`. Remove the marker, move it to the manual
   migrations dir, or pin its path under `user_owned:`.
-- **Copy-pasting code between apps** — creates drift. Promote shared code to
-  an upstream module instead.
 
 ## Environments / compose
 
 - **Running the dev and prod compose files simultaneously** — both bind
   `127.0.0.1:5432` and collide. Pick one.
-- **Adding a Caddy site block with `{env.VAR}` for the host portion** —
-  Caddy resolves site addresses at parse time; use `{$VAR}` or TLS
-  provisioning fails.
 - **Hand-editing `.env.prod` on the VPS without updating `.env.prod.example`
   in git** — the example is the contract; required vars are enforced at
   startup.

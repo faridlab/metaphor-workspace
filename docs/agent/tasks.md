@@ -10,7 +10,7 @@ lives in [`docs/chaos/README.md`](../chaos/README.md); per-app specifics in
 1. Edit the module's `ref:` in `metaphor.yaml` (tag or commit SHA).
 2. `metaphor sync --update` — resolves and writes `metaphor.lock`, syncs `modules/`.
 3. `metaphor migration run-all` — bring DBs up to date.
-4. `metaphor test --affected` — test only what the bump touched.
+4. `metaphor test --affected run` — test only what the bump touched.
 5. Commit `metaphor.yaml` + `metaphor.lock` **together** (lock drift is an
    anti-pattern).
 
@@ -19,15 +19,15 @@ rebuild, and never run host and container builds in parallel afterwards.
 
 ## Add a new app
 
-`metaphor apps generate <name> --type <backend-service|mobileapp|webapp|…>` —
-wires the project into `metaphor.yaml` automatically, then give it a
+`metaphor apps generate <name> --app-type <type>` scaffolds the app; it does not
+edit `metaphor.yaml`, so add the project there yourself, then give it a
 `CLAUDE.md` via `metaphor agent claude init`. Declare its hand-written files
 under `apps/<app>/metaphor.codegen.yaml` → `user_owned:` immediately.
 
 ## Add a new domain module
 
 `metaphor module create <name>` clones the module skeleton. Add the module
-to `metaphor.yaml` (or let the command do it), then `metaphor sync` and
+to `metaphor.yaml` yourself, then `metaphor sync` and
 `metaphor migration run-all`. If your stack uses RLS/app roles, follow the
 workspace's post-migration grant step after CLI-applied migrations.
 
@@ -39,7 +39,7 @@ automatically. Judge fresh-DB runs by object existence (e.g.
 
 ## Test only what changed
 
-`metaphor test --affected --base=main`. Live HTTP probes must target the
+`metaphor test --affected --base=main run`. Live HTTP probes must target the
 explicit `127.0.0.1` address (see
 [anti-patterns](anti-patterns.md)).
 
