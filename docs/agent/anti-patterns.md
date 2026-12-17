@@ -18,10 +18,14 @@ apps, Caddy `{$VAR}`, env example contract) are not repeated here.
 - **Hand-editing a generator-emitted file** — regeneration writes it whole
   and `metaphor schema doctor` fails on the drift. Put hand code in a
   `<name>.ext.rs` file beside it (ADR-0031), or list a wholly hand-written
-  file under `user_owned:`.
+  file under `user_owned:`. Enforced by: `scripts/claude-hooks/guard.sh`
+  (Claude Code hook) and `metaphor schema doctor`.
 - **A hand-maintained migration that still carries the generator header** —
   it gets swept by `--force`. Remove the marker, move it to the manual
   migrations dir, or pin its path under `user_owned:`.
+- **Starting hand-written Rust from a blank or hand-copied file** — every
+  agent then writes the same thing a different way. Start from `metaphor make`
+  ([`rules.md`](rules.md) §1). Enforced by: `metaphor make check`.
 
 ## Environments / compose
 
@@ -49,8 +53,15 @@ apps, Caddy `{$VAR}`, env example contract) are not repeated here.
 
 ## Docs / process
 
+- **Merging a change to money, auth, privacy or a shared contract without a
+  register line** — nobody re-proves it later. Add one line to
+  [`../risk-register.md`](../risk-register.md). Enforced by: `metaphor done`.
+- **Skipping a git hook** (`--no-verify`) or never switching them on — the
+  commit guard and env contract never run. `scripts/install-hooks.sh` once per
+  clone; `metaphor hooks check` reports a repo that does not run its hooks.
 - **Session jargon in commit messages, code comments, or docs** ("sprint 3",
   "ticket-42 done", pass/matrix counts) — write generic, self-contained
-  language a reader next year still understands.
+  language a reader next year still understands. Enforced by:
+  `metaphor commit-guard` (commit-msg and pre-push hooks).
 - **`source <(cmd)` in dev scripts on stock macOS bash 3.2** — silently
   delivers nothing. Use `eval "$(cmd | sed 's/^/export /')"`.
