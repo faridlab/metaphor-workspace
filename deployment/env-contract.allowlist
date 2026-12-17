@@ -1,0 +1,16 @@
+# Reasoned exceptions to `metaphor env contract` (metaphor 0.10.0 and later). One entry per line:
+#   <kind> <NAME> <reason>
+# kinds: empty-default | required | service-read | service-read-dev | service-read-prod
+# Add a line only when the variable is optional or not an env var by design, and say why. An entry that
+# stops matching anything fails the check, so the list cannot rot.
+
+# --- Empty compose defaults that are accepted on purpose -----------------------------------------------
+empty-default SMTP_HOST Mail is optional: an empty host means no outgoing mail until the stack is given one.
+empty-default SMTP_PORT Mail is optional: unused while SMTP_HOST is empty.
+empty-default SMTP_SECURE Mail is optional: unused while SMTP_HOST is empty.
+empty-default SMTP_USER Empty together with an empty SMTP_PASSWORD means no SMTP login.
+empty-default SMTP_PASSWORD Empty together with an empty SMTP_USER means no SMTP login.
+empty-default EMAIL_FROM Mail is optional: unused while SMTP_HOST is empty.
+empty-default EMAIL_FROM_NAME Mail is optional: unused while SMTP_HOST is empty.
+empty-default SWAGGER_UI_USER Empty means the dev Swagger UI is open; set it with its password to gate it behind HTTP Basic auth.
+empty-default SWAGGER_UI_PASSWORD Empty means the dev Swagger UI is open; set it with its user to gate it behind HTTP Basic auth.

@@ -23,7 +23,7 @@ metaphor sync                       # clone upstream modules to pinned refs
 metaphor docker up --env dev        # data stores + apps with hot reload
 ```
 
-[`deployment/.env.dev`](../deployment/.env.dev) is committed with safe local defaults — no copy step from `.env.prod.example`. Edit it only if you need to override a value (port, log level, etc.).
+`cp deployment/.env.dev.example deployment/.env.dev` once: [`.env.dev.example`](../deployment/.env.dev.example) is committed with safe local defaults (the real `.env.dev` is gitignored), so there is no copy step from `.env.prod.example`. Edit `.env.dev` only if you need to override a value (port, log level, etc.). The example is the contract that `metaphor env contract` checks on every push.
 
 ## What runs and where
 
@@ -78,7 +78,7 @@ After that, code edits trigger sub-second rebuilds (cargo-watch). Frontend HMR c
 
 By default, [`compose.dev.yaml`](../deployment/compose.dev.yaml) puts `__project__-webapp-customer`, `__project__-webapp-provider`, `__project__-webapp-admin`, and `__project__-webapp-download` behind the `frontends` compose profile — they're skipped by `metaphor docker up --env dev`. Run them on the host with `pnpm dev`. Most teams prefer this for speed.
 
-**To run frontends in containers instead**, uncomment one line in [`deployment/.env.dev`](../deployment/.env.dev):
+**To run frontends in containers instead**, uncomment one line in `deployment/.env.dev`:
 
 ```diff
 - # COMPOSE_PROFILES=frontends
@@ -130,7 +130,7 @@ metaphor docker logs --follow --service __project__-service
 
 ## Environment variables
 
-The dev environment reads [`deployment/.env.dev`](../deployment/.env.dev). Values are local-safe and **not secrets** — never reuse them outside this machine.
+The dev environment reads `deployment/.env.dev` (copied from [`.env.dev.example`](../deployment/.env.dev.example)). Values are local-safe and **not secrets** — never reuse them outside this machine.
 
 Most edits aren't necessary, but common overrides:
 
