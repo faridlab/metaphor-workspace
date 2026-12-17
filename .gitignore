@@ -1,6 +1,11 @@
 /modules
-.claude/
+# .claude/ is installed per machine (skills, agents via `metaphor agent install`) and holds personal
+# settings; only the shared guard-hook wiring is checked in.
+/.claude/*
+!/.claude/settings.json
 deployment/.env.dev
 deployment/.env.prod
 # Deploy env snapshots capture full .env.prod (passwords, JWT, MinIO/SMTP creds)
 deployment/history/snapshots/
+# Personal Claude Code instructions (one developer's setup; never shared)
+CLAUDE.local.md

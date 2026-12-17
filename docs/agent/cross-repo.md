@@ -11,6 +11,9 @@ boundaries.
 The workspace `CLAUDE.md` states it: read the target repo's `CLAUDE.md`
 first, the more local one wins (workspace < app < module), verify ports,
 commands and env contracts in the target repo, never edit `modules/*`.
+The Claude Code guard hook (`scripts/claude-hooks/guard.sh`) refuses edits in
+`modules/*` and in any folder listed in `scripts/claude-hooks/protected-paths.txt`,
+where sibling products and client repos belong.
 
 ## Typical targets
 

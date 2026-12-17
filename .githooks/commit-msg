@@ -1,0 +1,9 @@
+#!/bin/sh
+# Refuses planning shorthand (wave or pass labels, spec ids, matrix counts, plan phase names) and AI
+# attribution lines in a commit message. The checker is shared: see commit-guard.sh.
+# Rule: docs/agent/rules.md, "Comments say why, in plain words".
+# strict-mode-ok: two lines; the hook exits with the checker's status, and commit-guard.sh reads optional unset variables.
+# commit-guard.sh sits beside this hook; shellcheck cannot follow a path built at run time.
+# shellcheck source=/dev/null
+. "$(dirname "$0")/commit-guard.sh"
+run_commit_guard commit-msg "$1"

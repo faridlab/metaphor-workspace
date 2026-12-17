@@ -31,6 +31,17 @@ to `metaphor.yaml` yourself, then `metaphor sync` and
 `metaphor migration run-all`. If your stack uses RLS/app roles, follow the
 workspace's post-migration grant step after CLI-applied migrations.
 
+## Start a unit of work the consistent way
+
+1. Own git worktree and branch; track it (`metaphor brief '#N'` writes the page to read first).
+2. Start code from `metaphor make <cmd>`; load the `code-patterns` skill. Link
+   [`rules.md`](rules.md) in every agent brief.
+3. Per-change checks only (typecheck, lint, the tests of the change and its direct users); then
+   `metaphor done '#N'` before saying "done".
+4. A change to money, auth, order or payment state, privacy or a shared contract: add a line to
+   [`../risk-register.md`](../risk-register.md). A business-flow change: run the chaos gate.
+5. First time in a clone: `scripts/install-hooks.sh`, then restart Claude Code so the guard hook loads.
+
 ## Run migrations across all DBs
 
 `metaphor migration run-all`. The dev compose does not run migrations
