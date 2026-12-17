@@ -1,0 +1,12 @@
+# Folders the guard refuses to edit from this workspace's sessions: other products' or clients'
+# repos, which must be opened in their own session so their own CLAUDE.md loads first.
+#
+# One absolute folder per line (a leading ~/ is your home folder). A line that starts with ! is an
+# exception that wins over the others. The workspace itself is never counted. Blank lines and
+# # comments are ignored. The same list can come from the environment, colon-separated:
+#   METAPHOR_GUARD_PROTECTED_PATHS="$HOME/work/other-product:$HOME/work/client-repo"
+#
+# Empty by default: nothing is protected beyond modules/, generated files and secret env files.
+# Example:
+#   ~/work/other-product
+#   !~/work/other-product/shared-scratch
