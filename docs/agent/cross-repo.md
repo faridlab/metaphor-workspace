@@ -19,7 +19,9 @@ boundaries.
    repos in the same family can differ on purpose.
 4. **Never edit `modules/*` in place.** They are read-only upstream clones;
    local edits are wiped by the next `metaphor sync`. Fix upstream → tag →
-   re-pin in `metaphor.yaml` → `metaphor sync --update`.
+   re-pin in `metaphor.yaml` → `metaphor sync --update`. The Claude Code guard hook
+   (`scripts/claude-hooks/guard.sh`) refuses the edit; it also refuses edits in any folder
+   listed in `scripts/claude-hooks/protected-paths.txt`, where sibling products and client repos belong.
 
 ## Typical targets
 
