@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Workspace pre-push: local checks that run before a push reaches origin. Each step below is
+# independent and ORs its result into `status`, so one push reports every failure. A step whose tool
+# or input file is absent is skipped with a notice, never failed.
+# Switch the hooks on once per clone: scripts/install-hooks.sh (or: git config core.hooksPath .githooks)
+#
+# `git push --no-verify` skips this hook. Do not use it: a skipped check is reported like a failed one.
+#
+# strict-mode-ok: no `set -e`: the steps are independent and the hook must report every failed one,
+# not stop at the first.
+set -uo pipefail
+
+root="$(git rev-parse --show-toplevel)" || exit 1
+cd "$root" || exit 1
+status=0
+# git hands the pushed refs on stdin once; keep them for the steps that read them.
+pushed="$(cat)"
+
+# --- step: commit guard ----------------------------------------------------------------------------
+# The commit messages and added comments of what is pushed carry no planning shorthand and no AI
+# attribution line.
+# commit-guard.sh sits beside this hook; shellcheck cannot follow a path built at run time.
+# shellcheck source=/dev/null
+. "$root/.githooks/commit-guard.sh"
+printf '%s\n' "$pushed" | run_commit_guard pre-push "${1:-origin}" || status=1
+# --- end step: commit guard ------------------------------------------------------------------------
+
+# --- step: env contract ----------------------------------------------------------------------------
+# The compose files, the .env.*.example files and the env vars each backend service reads must agree
+# (the example is the contract). Reads files only, never the real .env.dev / .env.prod. The reasoned
+# exceptions go in deployment/env-contract.allowlist, which the check reads when it exists.
+if ! ls deployment/.env.*.example >/dev/null 2>&1; then
+  echo "pre-push: no deployment/.env.*.example, so the env contract check is skipped" >&2
+elif metaphor env contract --help >/dev/null 2>&1; then
+  metaphor env contract --quiet || status=1
+else
+  echo "pre-push: metaphor is older than 0.10.0 or missing, so the env contract check is skipped; update metaphor" >&2
+fi
+# --- end step: env contract ------------------------------------------------------------------------
+
+# --- step: git hooks installed in the apps ---------------------------------------------------------
+# Each app under apps/ is its own git repo and runs its own hooks. A notice, not a failure: an app
+# that has not switched its hooks on is listed so that someone does it.
+if metaphor hooks check --help >/dev/null 2>&1; then
+  metaphor hooks check --quiet || echo "pre-push: some repos do not run their git hooks (see above); run scripts/install-hooks.sh" >&2
+fi
+# --- end step: git hooks installed in the apps -----------------------------------------------------
+
+if [ "$status" != 0 ]; then
+  echo "pre-push: push blocked. Fix the failures above; do not bypass with --no-verify." >&2
+fi
+exit "$status"
