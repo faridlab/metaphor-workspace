@@ -9,3 +9,4 @@ deployment/.env.prod
 deployment/history/snapshots/
 # Personal Claude Code instructions (one developer's setup; never shared)
 CLAUDE.local.md
+/.metaphor-factory/

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "state_dir": "state",
+  "workspaces": {
+    "product": {
+      "root": "..",
+      "source": "metaphor",
+      "environments": {
+        "local": {}
+      }
+    }
+  }
+}
