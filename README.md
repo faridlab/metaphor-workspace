@@ -46,6 +46,9 @@ metaphor dev serve                           # run the current app
 
 ## Conventions
 
+Use the optional [Factory workflow](docs/factory/README.md) to run a DIT task through a dedicated worktree,
+your app's checks, independent review, and approval of the tested commit.
+
 - **Modules are pinned, not vendored.** `modules/` is git-ignored; `metaphor sync` reconstructs it from
   `metaphor.yaml` + `metaphor.lock`. Never edit a synced module in place — change its `ref:` and re-sync.
 - **Apps live in `apps/`** and consume modules via path/git dependency; each app is its own project.

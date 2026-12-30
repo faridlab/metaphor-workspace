@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "write_paths": ["src/"],
+  "commit_subject": "Update service validation rules",
+  "timeout_seconds": 300,
+  "attempts": 1,
+  "gates": [
+    {
+      "name": "Service tests",
+      "operation": { "kind": "native", "program": "cargo", "args": ["test", "--locked"] }
+    }
+  ]
+}
